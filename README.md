@@ -45,11 +45,11 @@ python src/PPO/evaluate_ppo.py
 
 ### Q-learning Evaluation
 
-![Q-learning Evaluation](src/q_learning/evaluation_results.png)
+![Q-learning Evaluation](https://res.cloudinary.com/dnlr9byce/image/upload/v1780974835/evaluation_results_dkmfo7.png)
 
 ### PPO Evaluation
 
-![PPO Evaluation](src/PPO/ppo_evaluation_results.png)
+![PPO Evaluation](https://res.cloudinary.com/dnlr9byce/image/upload/v1780974835/ppo_evaluation_results_kl3zol.png)
 
 ## Project Structure
 
