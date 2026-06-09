@@ -1,10 +1,13 @@
 # AI Marketplace - Reinforcement Learning for Dynamic Pricing
 
-This project implements a reinforcement learning system for dynamic pricing optimization in a marketplace setting.
+This project implements reinforcement learning systems for dynamic pricing optimization in a marketplace setting, using both **Q-learning** and **Proximal Policy Optimization (PPO)**.
 
 ## Overview
 
-The RL agent learns to set optimal prices for products in a marketplace to maximize revenue. The agent uses Q-learning to learn from customer demand patterns and adjust pricing strategies accordingly.
+RL agents learn to set optimal prices for products in a marketplace to maximize revenue. The project explores two approaches:
+
+- **Q-learning**: A tabular, value-based method that learns a Q-table mapping state-action pairs to expected rewards.
+- **PPO (Proximal Policy Optimization)**: A policy-gradient method using a neural network to handle continuous or larger state spaces.
 
 ## Installation
 
@@ -14,19 +17,59 @@ pip install -r requirements.txt
 
 ## Usage
 
+### Q-learning
+
 Train the agent:
 ```bash
-python train.py
+python src/q_learning/train.py
 ```
 
 Evaluate the trained agent:
 ```bash
-python evaluate.py
+python src/q_learning/evaluate.py
 ```
+
+### PPO
+
+Train the agent:
+```bash
+python src/PPO/train_ppo.py
+```
+
+Evaluate the trained agent:
+```bash
+python src/PPO/evaluate_ppo.py
+```
+
+## Results
+
+### Q-learning Evaluation
+
+![Q-learning Evaluation](src/q_learning/evaluation_results.png)
+
+### PPO Evaluation
+
+![PPO Evaluation](src/PPO/ppo_evaluation_results.png)
 
 ## Project Structure
 
-- `marketplace_env.py` - Custom Gym environment for the marketplace simulation
-- `q_learning_agent.py` - Q-learning agent implementation
-- `train.py` - Training script
-- `evaluate.py` - Evaluation script with visualization
+```text
+.
+├── src/
+│   ├── q_learning/
+│   │   ├── marketplace_env.py    - Custom Gym environment
+│   │   ├── q_learning_agent.py   - Q-learning agent
+│   │   ├── train.py              - Training script
+│   │   ├── evaluate.py           - Evaluation script
+│   │   ├── evaluation_results.png
+│   │   └── q_table.npy           - Trained Q-table
+│   └── PPO/
+│       ├── marketplace_env.py    - Custom Gym environment
+│       ├── ppo_agent.py          - PPO agent implementation
+│       ├── train_ppo.py          - Training script
+│       ├── evaluate_ppo.py       - Evaluation script
+│       ├── ppo_evaluation_results.png
+│       └── ppo_model.pth         - Trained model weights
+├── requirements.txt
+└── README.md
+```
